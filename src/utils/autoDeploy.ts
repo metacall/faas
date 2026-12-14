@@ -14,9 +14,9 @@ const readEnvFile = async (
 		const envFileContent = await fs.readFile(envFilePath, 'utf-8');
 
 		return envFileContent.split('\n').reduce((acc, line) => {
-			const [name, value] = line.split('=');
+			const [name, ...value] = line.split('=');
 			if (name?.trim()) {
-				acc[name.trim()] = (value ?? '').trim();
+				acc[name.trim()] = value.join('=').trim();
 			}
 			return acc;
 		}, {} as Record<string, string>);
