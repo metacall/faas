@@ -31,25 +31,20 @@ const isRunner = (runner: Runner): boolean => {
 
 // TODO: Unify this with metacall/protocol
 const findFilesRecursively = async (
-	dirPattern: string,
+	rootDir: string,
 	filePattern: string,
 	depthLimit = Infinity
 ): Promise<string[]> => {
 	const stack: Array<{ dir: string; depth: number }> = [
-		{ dir: dirPattern, depth: 0 }
+		{ dir: rootDir, depth: 0 }
 	];
 	const files = [];
-	const dirRegex = new RegExp(dirPattern);
 	const fileRegex = new RegExp(filePattern);
 
 	while (stack.length > 0) {
 		const { dir, depth } = stack.pop() || { dir: '', depth: depthLimit };
 
 		try {
-			if (!dirRegex.test(dir)) {
-				continue;
-			}
-
 			if (depth > depthLimit) {
 				continue;
 			}
